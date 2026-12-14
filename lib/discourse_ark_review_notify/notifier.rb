@@ -20,6 +20,9 @@ module DiscourseArkReviewNotify
         user = User.find_by(id: user_id)
         next if user.blank? || !user.active? || user.suspended?
 
+        # 交由核心套用私信、分類及目標帖子的可見權限。
+        next unless Reviewable.viewable_by(user, preload: false).exists?(id: reviewable.id)
+
         notify_user!(user, reviewable)
       end
     end
