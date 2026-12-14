@@ -1,0 +1,4 @@
+plugins:
+  ark_review_notify_enabled:
+    default: true
+    client: true

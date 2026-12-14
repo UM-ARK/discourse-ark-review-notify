@@ -1,0 +1,3 @@
+en:
+  site_settings:
+    ark_review_notify_enabled: "Notify staff when a review queue item needs attention, including User API push to connected apps."

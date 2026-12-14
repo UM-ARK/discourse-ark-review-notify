@@ -1,0 +1,6 @@
+zh_TW:
+  js:
+    notifications:
+      titles:
+        ark_review_needed: "待審核"
+      ark_review_needed: "有內容等待管理員處理"

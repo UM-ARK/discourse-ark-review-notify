@@ -1,0 +1,6 @@
+en:
+  js:
+    notifications:
+      titles:
+        ark_review_needed: "Review queue"
+      ark_review_needed: "An item is waiting for staff review"
