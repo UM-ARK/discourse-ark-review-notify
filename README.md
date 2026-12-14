@@ -27,7 +27,13 @@ Documents/GitHub/
 
 可以公開。倉庫不含金鑰、正式站主機名或私有 payload。正式站的 `push_api_secret_key`、`allowed_user_api_push_urls` 仍由 Discourse 管理端設定，本外掛不讀、不寫這些值。
 
-正式站要讓 APP 顯示這類推送，還需另改 ARK 後端 allowlist（加入 `1010`）與 App 導航。**只裝此外掛時**：站務會在 Discourse／App Inbox 看到通知；若 ARK 尚未放行 `1010`，鎖屏推送不會送出。
+正式站要讓 APP 顯示這類推送，**必須改 ARK 後端**：現有 `PUSH_HARBOR_ALLOWED_NOTIFICATION_TYPES` 不含 `1010`，gateway 會直接忽略。另需 App 導航 `harbor_review`。代碼尚未改，已記入：
+
+- [harbor-local/docs/review-notify-production.md](../harbor-local/docs/review-notify-production.md)
+- [UM-All-Backend/TODO_Optimize.md](../UM-All-Backend/TODO_Optimize.md)（「Harbor 審核隊列 `1010`」）
+- [UM-All-Frontend/TODO_push.md](../UM-All-Frontend/TODO_push.md)（13.1.5）
+
+**只裝此外掛時**：站務會在 Discourse／App Inbox 看到通知；ARK 尚未放行 `1010` 時，鎖屏推送不會送出。
 
 ## 本機測試
 
@@ -46,4 +52,4 @@ docker compose exec -T -u discourse forum bundle exec rails runner --skip-execut
 
 ## 正式站
 
-與 `discourse-ark-wiki` 相同，加入 Discourse `app.yml` 的 `plugins:` 後重建容器。不要把本機 `HARBOR_LOCAL_ONLY` 腳本拿到正式站跑。
+與 `discourse-ark-wiki` 相同，公開 Git 後加入 Discourse `app.yml` 的 `plugins:` 並重建容器。不要把本機 `HARBOR_LOCAL_ONLY` 腳本拿到正式站跑。建議先只驗 Inbox，再依 [正式站遷移清單](../harbor-local/docs/review-notify-production.md) 改 ARK 後端與 App。
